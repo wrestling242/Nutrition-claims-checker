@@ -1,0 +1,243 @@
+{
+    "version": "1.1.0",
+    "dv_table": {
+        "fat": 65,
+        "saturated_fat": 20,
+        "cholesterol": 300,
+        "sodium": 2400,
+        "potassium": 3500,
+        "carbohydrates": 300,
+        "fiber": 25,
+        "protein": 50,
+        "vitamin_a": 5000,
+        "vitamin_c": 60,
+        "calcium": 1000,
+        "iron": 18,
+        "vitamin_d": 400,
+        "vitamin_e": 30
+    },
+    "rules": [
+        {
+            "claim_id": "calorie_free",
+            "display_name": "Calorie Free",
+            "nutrient_keys": [
+                "calories"
+            ],
+            "conditions": [
+                {
+                    "nutrient": "calories",
+                    "basis": "per_serving",
+                    "comparator": "<",
+                    "threshold": 5,
+                    "unit": "cal"
+                },
+                {
+                    "nutrient": "calories",
+                    "basis": "per_racc",
+                    "comparator": "<",
+                    "threshold": 5,
+                    "unit": "cal"
+                }
+            ],
+            "explanation": "Must contain less than 5 calories per RACC and per labeled serving.",
+            "disclosure": null
+        },
+        {
+            "claim_id": "low_calorie",
+            "display_name": "Low Calorie",
+            "nutrient_keys": [
+                "calories"
+            ],
+            "conditions": [
+                {
+                    "nutrient": "calories",
+                    "basis": "per_racc",
+                    "comparator": "<=",
+                    "threshold": 40,
+                    "unit": "cal"
+                }
+            ],
+            "explanation": "Must contain 40 calories or less per RACC (and per 50g if RACC is small).",
+            "disclosure": null
+        },
+        {
+            "claim_id": "fat_free",
+            "display_name": "Fat Free",
+            "nutrient_keys": [
+                "fat"
+            ],
+            "conditions": [
+                {
+                    "nutrient": "fat",
+                    "basis": "per_serving",
+                    "comparator": "<",
+                    "threshold": 0.5,
+                    "unit": "g"
+                },
+                {
+                    "nutrient": "fat",
+                    "basis": "per_racc",
+                    "comparator": "<",
+                    "threshold": 0.5,
+                    "unit": "g"
+                }
+            ],
+            "explanation": "Must contain less than 0.5g of fat per serving and per RACC.",
+            "disclosure": null
+        },
+        {
+            "claim_id": "low_fat",
+            "display_name": "Low Fat",
+            "nutrient_keys": [
+                "fat"
+            ],
+            "conditions": [
+                {
+                    "nutrient": "fat",
+                    "basis": "per_racc",
+                    "comparator": "<=",
+                    "threshold": 3,
+                    "unit": "g"
+                }
+            ],
+            "explanation": "Must contain 3g or less fat per RACC (and per 50g if RACC is small).",
+            "disclosure": null
+        },
+        {
+            "claim_id": "sodium_free",
+            "display_name": "Sodium Free",
+            "nutrient_keys": [
+                "sodium"
+            ],
+            "conditions": [
+                {
+                    "nutrient": "sodium",
+                    "basis": "per_serving",
+                    "comparator": "<",
+                    "threshold": 5,
+                    "unit": "mg"
+                },
+                {
+                    "nutrient": "sodium",
+                    "basis": "per_racc",
+                    "comparator": "<",
+                    "threshold": 5,
+                    "unit": "mg"
+                }
+            ],
+            "explanation": "Must contain less than 5mg of sodium per serving and per RACC.",
+            "disclosure": null
+        },
+        {
+            "claim_id": "low_sodium",
+            "display_name": "Low Sodium",
+            "nutrient_keys": [
+                "sodium"
+            ],
+            "conditions": [
+                {
+                    "nutrient": "sodium",
+                    "basis": "per_racc",
+                    "comparator": "<=",
+                    "threshold": 140,
+                    "unit": "mg"
+                }
+            ],
+            "explanation": "Must contain 140mg or less sodium per RACC (and per 50g if RACC is small).",
+            "disclosure": "Check total fat if fat exceeds disclosure levels."
+        },
+        {
+            "claim_id": "sugar_free",
+            "display_name": "Sugar Free",
+            "nutrient_keys": [
+                "sugar"
+            ],
+            "conditions": [
+                {
+                    "nutrient": "sugar",
+                    "basis": "per_serving",
+                    "comparator": "<",
+                    "threshold": 0.5,
+                    "unit": "g"
+                },
+                {
+                    "nutrient": "sugar",
+                    "basis": "per_racc",
+                    "comparator": "<",
+                    "threshold": 0.5,
+                    "unit": "g"
+                }
+            ],
+            "explanation": "Must contain less than 0.5g of sugar per serving and per RACC.",
+            "disclosure": "Disclose calorie profile if not 'low calorie'."
+        },
+        {
+            "claim_id": "high_fiber",
+            "display_name": "High Fiber",
+            "nutrient_keys": [
+                "fiber"
+            ],
+            "conditions": [
+                {
+                    "nutrient": "fiber",
+                    "basis": "per_racc",
+                    "comparator": ">=",
+                    "threshold_type": "percent_dv",
+                    "threshold": 20
+                }
+            ],
+            "explanation": "Must contain 20% or more of the Daily Value for fiber per RACC.",
+            "disclosure": null
+        },
+        {
+            "claim_id": "good_source_fiber",
+            "display_name": "Good Source of Fiber",
+            "nutrient_keys": [
+                "fiber"
+            ],
+            "conditions": [
+                {
+                    "nutrient": "fiber",
+                    "basis": "per_racc",
+                    "comparator": "between",
+                    "threshold": [
+                        10,
+                        19
+                    ],
+                    "threshold_type": "percent_dv"
+                }
+            ],
+            "explanation": "Must contain 10% to 19% of the Daily Value for fiber per RACC.",
+            "disclosure": null
+        },
+        {
+            "claim_id": "high_protein",
+            "display_name": "High in Protein",
+            "nutrient_keys": [
+                "protein"
+            ],
+            "conditions": [
+                {
+                    "nutrient": "protein",
+                    "basis": "per_racc",
+                    "comparator": ">=",
+                    "threshold_type": "percent_dv",
+                    "threshold": 20
+                }
+            ],
+            "explanation": "Must contain 20% or more of the Daily Value for protein per RACC.",
+            "disclosure": null
+        },
+        {
+            "claim_id": "low_sugar_invalid",
+            "display_name": "Low Sugar",
+            "nutrient_keys": [
+                "sugar"
+            ],
+            "invalid_claim_flag": true,
+            "explanation": "Not an FDA-defined nutrient content claim (do not use).",
+            "disclosure": null,
+            "conditions": []
+        }
+    ]
+}

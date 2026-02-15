@@ -1,0 +1,417 @@
+[
+    {
+        "id": "bakery_bagels",
+        "category": "Bakery Products",
+        "food": "Bagels, toaster pastries, muffins (excluding English muffins)",
+        "racc": 110,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_biscuits",
+        "category": "Bakery Products",
+        "food": "Biscuits, croissants, tortillas, soft bread sticks, soft pretzels, corn bread, hush puppies, scones, crumpets, English muffins",
+        "racc": 55,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_breads",
+        "category": "Bakery Products",
+        "food": "Breads (excluding sweet quick type), rolls",
+        "racc": 50,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_brownies",
+        "category": "Bakery Products",
+        "food": "Brownies",
+        "racc": 40,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_cakes_hw",
+        "category": "Bakery Products",
+        "food": "Cakes, heavyweight (cheese cake; pineapple upside-down cake; fruit, nut, etc.)",
+        "racc": 125,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_cakes_mw",
+        "category": "Bakery Products",
+        "food": "Cakes, mediumweight (chemically leavened, cupcakes, eclairs, etc.)",
+        "racc": 80,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_cakes_lw",
+        "category": "Bakery Products",
+        "food": "Cakes, lightweight (angel food, chiffon, sponge cake without icing)",
+        "racc": 55,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_cookies",
+        "category": "Bakery Products",
+        "food": "Cookies",
+        "racc": 30,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_crackers_snack",
+        "category": "Bakery Products",
+        "food": "Crackers that are usually used as snacks",
+        "racc": 30,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_crackers_not_snack",
+        "category": "Bakery Products",
+        "food": "Crackers not used as snack, melba toast, hard bread sticks",
+        "racc": 15,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_croutons",
+        "category": "Bakery Products",
+        "food": "Croutons",
+        "racc": 7,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_wrappers",
+        "category": "Bakery Products",
+        "food": "Eggroll, dumpling, wonton, or potsticker wrappers",
+        "racc": 20,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_bars",
+        "category": "Bakery Products",
+        "food": "Grain-based bars (breakfast bars, granola bars, etc.)",
+        "racc": 40,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_pies",
+        "category": "Bakery Products",
+        "food": "Pies, cobblers, fruit crisps, turnovers, other pastries",
+        "racc": 125,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_pizza_crust",
+        "category": "Bakery Products",
+        "food": "Pizza crust",
+        "racc": 55,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_taco_shells",
+        "category": "Bakery Products",
+        "food": "Taco shells, hard",
+        "racc": 30,
+        "unit": "g"
+    },
+    {
+        "id": "bakery_waffles",
+        "category": "Bakery Products",
+        "food": "Waffles",
+        "racc": 85,
+        "unit": "g"
+    },
+    {
+        "id": "beverages_standard",
+        "category": "Beverages",
+        "food": "Carbonated and noncarbonated beverages, wine coolers, water",
+        "racc": 360,
+        "unit": "mL"
+    },
+    {
+        "id": "beverages_coffee_tea",
+        "category": "Beverages",
+        "food": "Coffee or tea, flavored and sweetened",
+        "racc": 360,
+        "unit": "mL"
+    },
+    {
+        "id": "cereals_hot",
+        "category": "Cereals and Other Grain Products",
+        "food": "Breakfast cereals (hot cereal type), hominy grits",
+        "racc": 40,
+        "unit": "g",
+        "note": "40 g dry / 1 cup prepared"
+    },
+    {
+        "id": "cereals_rte_light",
+        "category": "Cereals and Other Grain Products",
+        "food": "Breakfast cereals, ready-to-eat (less than 20g/cup)",
+        "racc": 15,
+        "unit": "g"
+    },
+    {
+        "id": "cereals_rte_medium",
+        "category": "Cereals and Other Grain Products",
+        "food": "Breakfast cereals, ready-to-eat (20g-43g/cup)",
+        "racc": 40,
+        "unit": "g"
+    },
+    {
+        "id": "cereals_rte_heavy",
+        "category": "Cereals and Other Grain Products",
+        "food": "Breakfast cereals, ready-to-eat (43g or more/cup)",
+        "racc": 60,
+        "unit": "g"
+    },
+    {
+        "id": "cereals_bran",
+        "category": "Cereals and Other Grain Products",
+        "food": "Bran or wheat germ",
+        "racc": 15,
+        "unit": "g"
+    },
+    {
+        "id": "cereals_flour",
+        "category": "Cereals and Other Grain Products",
+        "food": "Flours or cornmeal",
+        "racc": 30,
+        "unit": "g"
+    },
+    {
+        "id": "cereals_grains",
+        "category": "Cereals and Other Grain Products",
+        "food": "Grains, e.g., rice, barley, plain",
+        "racc": 45,
+        "unit": "g",
+        "note": "45 g dry / 140 g prepared"
+    },
+    {
+        "id": "cereals_pastas",
+        "category": "Cereals and Other Grain Products",
+        "food": "Pastas, plain",
+        "racc": 55,
+        "unit": "g",
+        "note": "55 g dry / 140 g prepared"
+    },
+    {
+        "id": "cereals_pastas_rte",
+        "category": "Cereals and Other Grain Products",
+        "food": "Pastas, dry, ready-to-eat (e.g., chow mein noodles)",
+        "racc": 25,
+        "unit": "g"
+    },
+    {
+        "id": "cereals_starches",
+        "category": "Cereals and Other Grain Products",
+        "food": "Starches (cornstarch, potato starch, tapioca)",
+        "racc": 10,
+        "unit": "g"
+    },
+    {
+        "id": "cereals_stuffing",
+        "category": "Cereals and Other Grain Products",
+        "food": "Stuffing",
+        "racc": 100,
+        "unit": "g"
+    },
+    {
+        "id": "dairy_cheese_cottage",
+        "category": "Dairy Products and Substitutes",
+        "food": "Cheese, cottage",
+        "racc": 110,
+        "unit": "g"
+    },
+    {
+        "id": "dairy_cheese_ingr",
+        "category": "Dairy Products and Substitutes",
+        "food": "Cheese used as ingredients (ricotta, etc.)",
+        "racc": 55,
+        "unit": "g"
+    },
+    {
+        "id": "dairy_cheese_grated",
+        "category": "Dairy Products and Substitutes",
+        "food": "Cheese, grated hard (Parmesan, Romano)",
+        "racc": 5,
+        "unit": "g"
+    },
+    {
+        "id": "dairy_cheese_others",
+        "category": "Dairy Products and Substitutes",
+        "food": "Cheese, all others (cream cheese, spreads, etc.)",
+        "racc": 30,
+        "unit": "g"
+    },
+    {
+        "id": "dairy_cream_fluid",
+        "category": "Dairy Products and Substitutes",
+        "food": "Cream or cream substitutes, fluid",
+        "racc": 15,
+        "unit": "mL"
+    },
+    {
+        "id": "dairy_cream_powder",
+        "category": "Dairy Products and Substitutes",
+        "food": "Cream or cream substitutes, powder",
+        "racc": 2,
+        "unit": "g"
+    },
+    {
+        "id": "dairy_milk_beverages",
+        "category": "Dairy Products and Substitutes",
+        "food": "Milk, milk substitutes, milk-based drinks",
+        "racc": 240,
+        "unit": "mL"
+    },
+    {
+        "id": "dairy_yogurt",
+        "category": "Dairy Products and Substitutes",
+        "food": "Yogurt",
+        "racc": 170,
+        "unit": "g"
+    },
+    {
+        "id": "fats_butter_oil",
+        "category": "Fats and Oils",
+        "food": "Butter, margarine, oil, shortening",
+        "racc": 14,
+        "unit": "g",
+        "note": "1 tbsp ≈ 14g"
+    },
+    {
+        "id": "fats_dressings",
+        "category": "Fats and Oils",
+        "food": "Dressings for salads",
+        "racc": 30,
+        "unit": "g"
+    },
+    {
+        "id": "fats_mayo",
+        "category": "Fats and Oils",
+        "food": "Mayonnaise, sandwich spreads",
+        "racc": 15,
+        "unit": "g"
+    },
+    {
+        "id": "meat_jerky",
+        "category": "Fish, Shellfish, Game Meats, and Meat/Poultry Substitutes",
+        "food": "Dried, e.g., jerky",
+        "racc": 30,
+        "unit": "g"
+    },
+    {
+        "id": "meat_entrees",
+        "category": "Fish, Shellfish, Game Meats, and Meat/Poultry Substitutes",
+        "food": "Entrees without sauce (fish, shellfish, etc.)",
+        "racc": 85,
+        "unit": "g",
+        "note": "85g cooked / 110g uncooked"
+    },
+    {
+        "id": "meat_substitutes",
+        "category": "Fish, Shellfish, Game Meats, and Meat/Poultry Substitutes",
+        "food": "Substitutes (luncheon meat, sausages, etc.)",
+        "racc": 55,
+        "unit": "g"
+    },
+    {
+        "id": "fruits_dried",
+        "category": "Fruits and Fruit Juices",
+        "food": "Dried",
+        "racc": 40,
+        "unit": "g"
+    },
+    {
+        "id": "fruits_general",
+        "category": "Fruits and Fruit Juices",
+        "food": "All other fruits, fresh, canned or frozen",
+        "racc": 140,
+        "unit": "g"
+    },
+    {
+        "id": "fruits_juices",
+        "category": "Fruits and Fruit Juices",
+        "food": "Juices, nectars, fruit drinks",
+        "racc": 240,
+        "unit": "mL"
+    },
+    {
+        "id": "legumes_tofu",
+        "category": "Legumes",
+        "food": "Tofu, tempeh",
+        "racc": 85,
+        "unit": "g"
+    },
+    {
+        "id": "legumes_beans",
+        "category": "Legumes",
+        "food": "Beans, plain or in sauce",
+        "racc": 130,
+        "unit": "g",
+        "note": "130g in sauce / 35g dry"
+    },
+    {
+        "id": "mixed_cup",
+        "category": "Mixed Dishes",
+        "food": "Measurable with cup (casseroles, stews, etc.)",
+        "racc": 240,
+        "unit": "g",
+        "note": "1 cup ≈ 240g"
+    },
+    {
+        "id": "mixed_not_cup",
+        "category": "Mixed Dishes",
+        "food": "Not measurable with cup (burritos, pizza, etc.)",
+        "racc": 140,
+        "unit": "g"
+    },
+    {
+        "id": "nuts_general",
+        "category": "Nuts and Seeds",
+        "food": "Nuts, seeds and mixtures, all types",
+        "racc": 30,
+        "unit": "g"
+    },
+    {
+        "id": "nuts_butters",
+        "category": "Nuts and Seeds",
+        "food": "Nut and seed butters, pastes, or creams",
+        "racc": 32,
+        "unit": "g",
+        "note": "2 tbsp ≈ 32g"
+    },
+    {
+        "id": "snacks_general",
+        "category": "Snacks",
+        "food": "All varieties, chips, pretzels, popcorn",
+        "racc": 30,
+        "unit": "g"
+    },
+    {
+        "id": "soups_all",
+        "category": "Soups",
+        "food": "All varieties",
+        "racc": 245,
+        "unit": "g"
+    },
+    {
+        "id": "vegetables_general",
+        "category": "Vegetables",
+        "food": "All other vegetables: Fresh, canned, or frozen",
+        "racc": 85,
+        "unit": "g",
+        "note": "85g for fresh/frozen; 130g for canned in liquid"
+    },
+    {
+        "id": "vegetables_juice",
+        "category": "Vegetables",
+        "food": "Vegetable juice",
+        "racc": 240,
+        "unit": "mL"
+    },
+    {
+        "id": "vegetables_sauces",
+        "category": "Vegetables",
+        "food": "Vegetable sauces or purees (tomato sauce, etc.)",
+        "racc": 60,
+        "unit": "g"
+    }
+]
