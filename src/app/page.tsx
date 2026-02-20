@@ -2,19 +2,69 @@
 
 import React, { useState } from 'react';
 import { ClaimResult } from '@/lib/evaluator';
+import Select from 'react-select';
 
 const NUTRIENT_UNITS: Record<string, string> = {
   calories: 'kcal',
   fat: 'g',
   saturated_fat: 'g',
+  trans_fat: 'g',
+  cholesterol: 'mg',
   sodium: 'mg',
   carbohydrates: 'g',
-  sugar: 'g',
   fiber: 'g',
+  sugar: 'g',
+  added_sugars: 'g',
   protein: 'g',
+  vitamin_d: 'mcg',
+  calcium: 'mg',
+  iron: 'mg',
+  potassium: 'mg',
 };
 
+const NUTRIENT_HIERARCHY = [
+  { key: 'calories', label: 'Calories', indent: 0 },
+  { key: 'fat', label: 'Total Fat', indent: 0 },
+  { key: 'saturated_fat', label: 'Saturated Fat', indent: 1 },
+  { key: 'trans_fat', label: 'Trans Fat', indent: 1 },
+  { key: 'cholesterol', label: 'Cholesterol', indent: 0 },
+  { key: 'sodium', label: 'Sodium', indent: 0 },
+  { key: 'carbohydrates', label: 'Total Carbohydrate', indent: 0 },
+  { key: 'fiber', label: 'Dietary Fiber', indent: 1 },
+  { key: 'sugar', label: 'Total Sugars', indent: 1 },
+  { key: 'added_sugars', label: 'Includes Added Sugars', indent: 2 },
+  { key: 'protein', label: 'Protein', indent: 0 },
+  { key: 'vitamin_d', label: 'Vitamin D', indent: 0 },
+  { key: 'calcium', label: 'Calcium', indent: 0 },
+  { key: 'iron', label: 'Iron', indent: 0 },
+  { key: 'potassium', label: 'Potassium', indent: 0 },
+];
+
 import raccData from '@/rules/racc_data.json';
+import rulesData from '@/rules/rules.json';
+
+// --- React Framework UI Components ---
+
+const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>((props, ref) => (
+  <input ref={ref} {...props} />
+));
+Input.displayName = 'Input';
+
+const ToggleSwitch = ({ checked, onChange }: { checked: boolean; onChange: (checked: boolean) => void }) => (
+  <span className="switch">
+    <input type="checkbox" checked={checked} onChange={e => onChange(e.target.checked)} />
+    <span className="slider"></span>
+  </span>
+);
+
+const Button = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'secondary' }>(
+  ({ variant = 'primary', className = '', ...props }, ref) => (
+    <button ref={ref} className={`btn btn-${variant} ${className}`} {...props} />
+  )
+);
+Button.displayName = 'Button';
+
+// -------------------------------------
 
 export default function Home() {
   const [product, setProduct] = useState({
@@ -32,11 +82,18 @@ export default function Home() {
     calories: { per100g: 0, perServing: 0 },
     fat: { per100g: 0, perServing: 0 },
     saturated_fat: { per100g: 0, perServing: 0 },
+    trans_fat: { per100g: 0, perServing: 0 },
+    cholesterol: { per100g: 0, perServing: 0 },
     sodium: { per100g: 0, perServing: 0 },
     carbohydrates: { per100g: 0, perServing: 0 },
-    sugar: { per100g: 0, perServing: 0 },
     fiber: { per100g: 0, perServing: 0 },
+    sugar: { per100g: 0, perServing: 0 },
+    added_sugars: { per100g: 0, perServing: 0 },
     protein: { per100g: 0, perServing: 0 },
+    vitamin_d: { per100g: 0, perServing: 0 },
+    calcium: { per100g: 0, perServing: 0 },
+    iron: { per100g: 0, perServing: 0 },
+    potassium: { per100g: 0, perServing: 0 },
   });
 
   const [results, setResults] = useState<ClaimResult[] | null>(null);
@@ -172,8 +229,7 @@ export default function Home() {
           <span style={{ fontSize: '0.8rem', opacity: 0.8 }}>Professional Decision Support Tool</span>
         </div>
         <div style={{ display: 'flex', gap: '0.75rem' }}>
-          <button className="btn btn-secondary" onClick={() => window.location.reload()}>Create New Product</button>
-          <button className="btn btn-primary">Export Results</button>
+          <Button variant="secondary" onClick={() => window.location.reload()}>Create New Product</Button>
         </div>
       </header>
 
@@ -184,34 +240,83 @@ export default function Home() {
           <div className="grid">
             <div className="form-group">
               <label>Product Name:</label>
-              <input name="name" value={product.name} onChange={handleProductChange} placeholder="e.g. Protein Bar" />
+              <Input name="name" value={product.name} onChange={handleProductChange} placeholder="e.g. Protein Bar" />
             </div>
             <div className="form-group">
               <label>Category:</label>
-              <select name="category" value={product.category} onChange={handleProductChange}>
-                <option value="conventional">Conventional Food</option>
-                <option value="meal">Meal / Main Dish</option>
-              </select>
+              <Select
+                instanceId="category-select"
+                options={[
+                  { value: 'conventional', label: 'Conventional Food' },
+                  { value: 'meal', label: 'Meal / Main Dish' }
+                ]}
+                value={{
+                  value: product.category,
+                  label: product.category === 'meal' ? 'Meal / Main Dish' : 'Conventional Food'
+                }}
+                onChange={(option: any) => {
+                  setProduct(prev => ({ ...prev, category: option.value }));
+                }}
+                isSearchable={false}
+                styles={{
+                  control: (base) => ({
+                    ...base,
+                    fontSize: '0.85rem',
+                    borderRadius: 'var(--radius)',
+                    borderColor: 'var(--border)',
+                    minHeight: '38px',
+                  }),
+                  menu: (base) => ({
+                    ...base,
+                    fontSize: '0.85rem',
+                  }),
+                  option: (base) => ({
+                    ...base,
+                    fontSize: '0.85rem',
+                  }),
+                }}
+              />
             </div>
             <div className="form-group">
               <label>Serving Size (g):</label>
-              <input name="serving_size_g" type="number" value={product.serving_size_g || ''} onChange={handleProductChange} />
+              <Input name="serving_size_g" type="number" value={product.serving_size_g || ''} onChange={handleProductChange} />
             </div>
             <div className="form-group">
               <label>Food type for RACC:</label>
-              <input
-                type="text"
-                list="racc-options"
-                value={selectedRaccId}
-                onChange={handleRaccInput}
+              <Select
+                instanceId="racc-select"
+                options={raccData.map(d => ({ value: getRaccLabel(d), label: getRaccLabel(d), item: d }))}
+                value={selectedRaccId ? { value: selectedRaccId, label: selectedRaccId } : null}
+                onChange={(option: any) => {
+                  if (option) {
+                    setSelectedRaccId(option.value);
+                    setProduct(prev => ({ ...prev, racc_g: option.item.racc }));
+                  } else {
+                    setSelectedRaccId('');
+                    setProduct(prev => ({ ...prev, racc_g: 0 }));
+                  }
+                }}
+                isClearable
+                isSearchable
                 placeholder="Start typing to search food type..."
-                style={{ fontSize: '0.85rem' }}
+                styles={{
+                  control: (base) => ({
+                    ...base,
+                    fontSize: '0.85rem',
+                    borderRadius: 'var(--radius)',
+                    borderColor: 'var(--border)',
+                    minHeight: '38px',
+                  }),
+                  menu: (base) => ({
+                    ...base,
+                    fontSize: '0.85rem',
+                  }),
+                  option: (base) => ({
+                    ...base,
+                    fontSize: '0.85rem',
+                  }),
+                }}
               />
-              <datalist id="racc-options">
-                {raccData.map(d => (
-                  <option key={d.id} value={getRaccLabel(d)} />
-                ))}
-              </datalist>
             </div>
           </div>
           {product.racc_g > 0 && (
@@ -230,43 +335,43 @@ export default function Home() {
                 <th>Nutrient</th>
                 <th>Amount (per 100g)</th>
                 <th>Amount (per Serving)</th>
+                <th style={{ textAlign: 'center' }}>% Daily Value</th>
               </tr>
             </thead>
             <tbody>
-              {Object.keys(nutrients).map(key => {
+              {NUTRIENT_HIERARCHY.map(({ key, label, indent }) => {
                 const isSodium = key === 'sodium';
                 const displayUnit = isSodium ? sodiumUnit : NUTRIENT_UNITS[key];
+                const dv = (rulesData.dv_table as Record<string, number>)[key];
+                const perServing = nutrients[key].perServing;
+                const dvDisplay = dv ? `${((perServing / dv) * 100).toFixed(0)}%` : '-';
 
                 return (
                   <tr key={key}>
-                    <td style={{ textTransform: 'capitalize' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                        <span style={{ minWidth: '100px' }}>{key.replace('_', ' ')} ({displayUnit})</span>
+                    <td>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', paddingLeft: `${indent * 1.5}rem` }}>
+                        <span style={{ minWidth: '100px' }}>{label} ({displayUnit})</span>
                         {isSodium && (
                           <label style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: 'auto', cursor: 'pointer', marginBottom: 0 }}>
                             <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Show in grams</span>
-                            <div className="switch">
-                              <input
-                                type="checkbox"
-                                checked={sodiumUnit === 'g'}
-                                onChange={e => {
-                                  setSodiumUnit(e.target.checked ? 'g' : 'mg');
-                                  setRawInputs(prev => {
-                                    const next = { ...prev };
-                                    delete next['sodium-per100g'];
-                                    delete next['sodium-perServing'];
-                                    return next;
-                                  });
-                                }}
-                              />
-                              <span className="slider"></span>
-                            </div>
+                            <ToggleSwitch
+                              checked={sodiumUnit === 'g'}
+                              onChange={(checked) => {
+                                setSodiumUnit(checked ? 'g' : 'mg');
+                                setRawInputs(prev => {
+                                  const next = { ...prev };
+                                  delete next['sodium-per100g'];
+                                  delete next['sodium-perServing'];
+                                  return next;
+                                });
+                              }}
+                            />
                           </label>
                         )}
                       </div>
                     </td>
                     <td>
-                      <input
+                      <Input
                         type="text"
                         inputMode="decimal"
                         value={getNutrientDisplayValue(key, 'per100g')}
@@ -276,7 +381,7 @@ export default function Home() {
                       />
                     </td>
                     <td>
-                      <input
+                      <Input
                         type="text"
                         inputMode="decimal"
                         value={getNutrientDisplayValue(key, 'perServing')}
@@ -285,15 +390,18 @@ export default function Home() {
                         placeholder="0"
                       />
                     </td>
+                    <td style={{ textAlign: 'center', verticalAlign: 'middle', fontWeight: 600, color: 'var(--text-muted)' }}>
+                      {dvDisplay}
+                    </td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
           <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'center' }}>
-            <button className="btn btn-primary" onClick={evaluate} style={{ padding: '0.75rem 3rem', fontSize: '1rem', background: '#2d5a27' }}>
+            <Button variant="primary" onClick={evaluate} style={{ padding: '0.75rem 3rem', fontSize: '1rem', background: '#2d5a27' }}>
               {loading ? 'Evaluating...' : 'Analyze Claims'}
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -350,7 +458,7 @@ export default function Home() {
         )}
       </main>
       <footer style={{ paddingBottom: '4rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.75rem' }}>
-        <p>© 2026 FDA Nutrition Claim Checker. Data based on 2013 Food Labeling Guide.</p>
+        <p>© 2026 FDA Nutrition Claim Checker. Data based on the latest FDA Food Labeling Requirements.</p>
       </footer>
     </div>
   );

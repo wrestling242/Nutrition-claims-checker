@@ -1,20 +1,21 @@
 {
     "version": "1.1.0",
     "dv_table": {
-        "fat": 65,
+        "fat": 78,
         "saturated_fat": 20,
         "cholesterol": 300,
-        "sodium": 2400,
-        "potassium": 3500,
-        "carbohydrates": 300,
-        "fiber": 25,
+        "sodium": 2300,
+        "potassium": 4700,
+        "carbohydrates": 275,
+        "fiber": 28,
         "protein": 50,
-        "vitamin_a": 5000,
-        "vitamin_c": 60,
-        "calcium": 1000,
+        "vitamin_a": 900,
+        "vitamin_c": 90,
+        "calcium": 1300,
         "iron": 18,
-        "vitamin_d": 400,
-        "vitamin_e": 30
+        "vitamin_d": 20,
+        "vitamin_e": 15,
+        "added_sugars": 50
     },
     "rules": [
         {
